@@ -1,0 +1,52 @@
+# FinSight local development services.
+# Start:  docker compose up -d
+# Stop:   docker compose down        (keeps database data)
+# Reset:  docker compose down -v     (DELETES database data)
+
+services:
+  db:
+    # PostgreSQL 16 with the pgvector extension (needed for RAG search in Week 9)
+    image: pgvector/pgvector:pg16
+    container_name: finsight-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # SQL files in this folder run once, when the database is first created
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    # Message broker for Celery workers (Week 4) and cache
+    image: redis:7-alpine
+    container_name: finsight-redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Added in later weeks:
+  # backend     Django API          (Week 1)
+  # frontend    React + Vite        (Week 3)
+  # ai-service  FastAPI OCR/ML/RAG  (Week 4)
+  # worker      Celery worker       (Week 4)
+  # beat        Celery scheduler    (Week 6)
+
+volumes:
+  pgdata:
+  redisdata:
