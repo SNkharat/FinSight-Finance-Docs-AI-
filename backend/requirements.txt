@@ -6,3 +6,15 @@ psycopg[binary]>=3.2,<4
 
 # Fake data for the seed script
 Faker>=30
+
+# REST API toolkit
+djangorestframework>=3.15,<4
+
+# JWT login (access + refresh tokens)
+djangorestframework-simplejwt>=5.3,<6
+
+# OpenAPI docs (Swagger UI)
+drf-spectacular>=0.27,<1
+
+# Filtering with URL parameters, e.g. ?status=unpaid
+django-filter>=24.0
