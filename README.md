@@ -63,7 +63,7 @@ feature/*  ──PR──►  dev  ──PR──►  test  ──PR──►  m
 ## Progress
 
 - [x] Week 0: Git and Docker setup
-- [ ] Week 1: Django models and PostgreSQL
+- [x] Week 1: Django models and PostgreSQL
 - [ ] Week 2: REST APIs, JWT and roles
 - [ ] Week 3: React dashboard
 - [ ] Week 4: OCR service in FastAPI
@@ -75,3 +75,9 @@ feature/*  ──PR──►  dev  ──PR──►  test  ──PR──►  m
 - [ ] Week 10: Testing and CI
 - [ ] Week 11: Cloud deployment (AWS + GCP)
 - [ ] Week 12: Polish and portfolio
+
+# how to seed data under Quick start, after docker compose ps
+docker compose up -d backend
+docker compose exec backend python manage.py migrate
+docker compose exec backend python manage.py createsuperuser
+docker compose exec backend python manage.py seed_data
